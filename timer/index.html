@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4f8">
+  <meta name="description" content="사랑스러운 핑크 리본 고양이와 함께하는 작은 타이머">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <title>HELLO KITTY TIMER</title>
+</head>
+<body>
+  <main class="app" aria-label="헬로키티 타이머">
+    <header class="topbar">
+      <span class="brand-bow" aria-hidden="true">🎀</span>
+      <strong>HELLO KITTY TIMER</strong>
+      <span class="window-mark" aria-hidden="true">—</span>
+      <span class="window-mark close-mark" aria-hidden="true">×</span>
+    </header>
+
+    <section class="hero" aria-label="타이머 상태">
+      <span class="heart heart-left" aria-hidden="true">♥</span>
+      <div class="checker" aria-hidden="true"></div>
+      <img id="kitty" class="kitty" src="assets/kitty_new.png" alt="분홍 리본을 한 하얀 고양이 캐릭터">
+      <div class="status-wrap">
+        <span class="heart heart-top" aria-hidden="true">♥</span>
+        <span class="heart heart-mid" aria-hidden="true">♥</span>
+        <div class="status" id="status">대기 중</div>
+        <div class="speech" id="speech">준비됐어!</div>
+      </div>
+    </section>
+
+    <section class="timer-panel" aria-label="남은 시간">
+      <div class="timer" id="display">00:00:30</div>
+      <div class="progress"><div class="progress-fill" id="progress"></div></div>
+    </section>
+
+    <section class="controls" aria-label="타이머 조작">
+      <button class="start" id="start" type="button"><span class="play-symbol">▶</span><span id="startLabel">시작</span></button>
+      <button class="round" id="reset" type="button" title="초기화" aria-label="초기화">↻</button>
+      <button class="round gear" id="settings" type="button" title="시간 설정" aria-label="시간 설정">⚙</button>
+    </section>
+
+    <footer class="options">
+      <label class="pin-option" title="웹앱에서는 Windows 창의 항상 위 기능을 직접 제어할 수 없습니다.">
+        <input type="checkbox" id="pin">
+        <span>위 고정</span>
+      </label>
+      <span class="divider" aria-hidden="true"></span>
+      <label class="sound-option"><span class="music" aria-hidden="true">♫</span>
+        <select id="sound" aria-label="알림음 선택">
+          <option value="none">무음</option>
+          <option value="beep">삐 소리</option>
+          <option value="soft">알림음</option>
+          <option value="alert">경고음</option>
+        </select>
+      </label>
+    </footer>
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" id="settingsForm">
+      <div class="dialog-title">🎀 타이머 시간 설정</div>
+      <p>원하는 시간을 초 단위로 입력해 주세요.</p>
+      <label class="seconds-label">시간 (초)
+        <input id="secondsInput" type="number" min="1" max="86400" value="30" required>
+      </label>
+      <div class="dialog-actions">
+        <button class="cancel" value="cancel" type="submit">취소</button>
+        <button class="apply" id="applySettings" value="default" type="submit">적용 및 초기화</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
